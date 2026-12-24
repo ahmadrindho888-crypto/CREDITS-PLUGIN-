@@ -5,7 +5,7 @@ MYMOD(net.zwinter.credittext, CreditText, 1.0, ZWINTERCAM)
 
 // ====== EDIT DI SINI ======
 static const char* TEKS    = "ZWINTERCAM";
-static const float UKURAN  = 2.3f;   // besar huruf
+static const float UKURAN  = 1.5f;   // besar huruf
 static const float POS_Y   = 0.02f;  // jarak dari atas (0.02 = 2% layar)
 static const int   OUTLINE = 2;      // tebal garis hitam
 // ==========================
