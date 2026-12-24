@@ -17,8 +17,8 @@ static RsGlobalType* rs;
 static void (*PrintString)(float, float, uint16_t*);
 static void (*SetScale)(float);
 static void (*SetFontStyle)(uint8_t);
-static void (*SetColor)(RGBA);
-static void (*SetDropColor)(RGBA);
+static void (*SetColor)(RGBA*);
+static void (*SetDropColor)(RGBA*);
 static void (*SetEdge)(int8_t);
 static void (*SetOrientation)(uint8_t);
 static void (*SetProportional)(uint8_t);
@@ -36,6 +36,9 @@ static void DrawHook()
     for (; TEKS[i] && i < 63; ++i) gxt[i] = (uint8_t)TEKS[i];
     gxt[i] = 0;
 
+    RGBA hitam = {0, 0, 0, 255};
+    RGBA putih = {240, 240, 240, 255};
+
     SetBackground(0, 0);
     SetProportional(1);
     SetOrientation(0);                  // rata tengah
@@ -43,8 +46,8 @@ static void DrawHook()
     SetFontStyle(3);                    // font Pricedown GTA
     SetScale(UKURAN * rs->height / 448.0f);
     SetEdge(OUTLINE);
-    SetDropColor({0, 0, 0, 255});
-    SetColor({240, 240, 240, 255});
+    SetDropColor(&hitam);
+    SetColor(&putih);
     PrintString(rs->width * 0.5f, rs->height * POS_Y, gxt);
     RenderFontBuffer();
 }
